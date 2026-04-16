@@ -1,0 +1,18 @@
+# goal
+string task_id # 任务ID
+string area_id # 区域ID
+bool continue_flag # 是否断点续扫(只在ID切换时检查)
+bool finish_flag # 任务是否终止(在任务终止时发送)
+
+---
+
+# result
+int8 fsm_state # 当前的fsm状态: 0为正常导航; 1为停障状态; 2为任务完成;
+nav_msgs/Path path # 给控制器的路径
+float32 ccpp_remain_time # 剩余清扫时间
+float32 cur_area_percent # 当前进度百分比
+float32 coverage_rate # 实际清扫覆盖率，默认为-1
+
+---
+
+# feedback
